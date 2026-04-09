@@ -8,6 +8,7 @@
 [Video Walkthrough covering integration for both ntfy and gotify](https://www.youtube.com/watch?v=GjBBtwgss9M)
 
 1. Clone the [docker-compose.yml](https://github.com/hargata/lubelog_daemon/blob/main/docker-compose.yml) file
+    1. If you want some basic security, uncomment and set the environment variable `LL_DAEMON_PASSWORD`
 2. Open a terminal and run
 ```
 docker compose pull
@@ -18,6 +19,7 @@ docker compose up
 5. Find the config file for the integration you want and copy the content
 6. Replace the placeholders with your data
 7. Make a POST request to `http://localhost:40750/webhook/config` with the content as the JSON body
+    1. If you have a password set via environment variables, you need to set the header `x-daemon-password` with your password for the request
 8. Restart the service
 9. Configure your LubeLogger instance so that webhook payload are sent to the daemon service
 10. Send a test notification to verify that everything is working
